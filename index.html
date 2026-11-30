@@ -401,6 +401,7 @@ tr.dim td{opacity:.4}
   .mp-skip,.mp-foot{padding-inline:14px}
   .mp-own{grid-template-columns:1fr;padding:12px 14px}
   .mp-own span{display:none}
+  .mp-foot .btn{width:100%;white-space:normal;text-align:center;padding:10px 18px}
 }
 @media (max-width:760px){
   .route{display:grid}
@@ -1852,7 +1853,14 @@ document.querySelectorAll('.get-t').forEach(b => b.addEventListener('click', () 
   const route = $('.route', box), sumN = $('.mp-sum var', box), sumU = $('.mp-sum small', box), sumS = $('.mp-sum span', box), rowsBox = $('.mp-rows', box), cta = $('.mp-foot a', box);
   const own = el('div', 'mp-own', `<span aria-hidden="true">+</span><input type="text" maxlength="120" placeholder="Что ещё сотрудники делают руками?" aria-label="Что ещё сотрудники делают руками?"><em hidden>разберу лично</em>`);
   const ownIn = $('input', own), ownEm = $('em', own);
-  ownIn.addEventListener('input', () => { ownEm.hidden = !ownIn.value.trim(); });
+  // Текст в ссылку не уходит: start у Telegram — до 64 знаков латиницы. Говорим прямо, что повторить в боте.
+  const footP = $('.mp-foot p', box), FOOT = footP.textContent;
+  const OWN_FOOT = 'Вписанное дело боту само не передастся: он первым делом спросит, что отнимает время, — напишите его в ответ.';
+  ownIn.addEventListener('input', () => {
+    const has = !!ownIn.value.trim();
+    ownEm.hidden = !has;
+    footP.textContent = has ? OWN_FOOT : FOOT;
+  });
   const skipHead = el('p', 'mp-skip', 'Пока не берём — хватит бесплатного решения. Нужно — включите галочкой.');
 
   const cells = r => {
